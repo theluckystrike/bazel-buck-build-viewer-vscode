@@ -1,0 +1,37 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+
+package(default_visibility = ["//visibility:private"])
+
+go_library(
+    name = "ledger_lib",
+    srcs = ["ledger.go", "store.go"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/auth:auth_lib",
+        "@com_github_google_uuid//:uuid",
+    ],
+)
+
+go_binary(
+    name = "ledger_server",
+    srcs = ["main.go"],
+    deps = [
+        ":ledger_lib",
+        "//pkg/metrics:prom",
+    ],
+)
+
+go_test(
+    name = "ledger_test",
+    srcs = glob(["**"]),
+    deps = [
+        ":ledger_lib",
+    ],
+    tags = ["unit"],
+)
+
+genrule(
+    name = "fetch_schema",
+    outs = ["schema.json"],
+    cmd = "curl -s https://example.com/schema.json > $@",
+)

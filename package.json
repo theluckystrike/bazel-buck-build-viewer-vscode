@@ -1,0 +1,338 @@
+{
+  "name": "zovo-bazel-buck-build-viewer",
+  "displayName": "Bazel & Buck2 Build Viewer",
+  "description": "Inspect Bazel and Buck2 BUILD, BUILD.bazel, WORKSPACE, MODULE.bazel and .bazelrc files offline in VS Code: target dependency graph, visibility and rule-type breakdown, external module versions and build flags audit with zero cloud calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/bazel-buck-build-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/bazel-buck-build-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/bazel-buck-build-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "bazel",
+    "buck2",
+    "build",
+    "bzlmod",
+    "starlark",
+    "monorepo",
+    "devops",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-bazelview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-bazelview.viewer",
+        "displayName": "Bazel & Buck2 Build Viewer",
+        "selector": [
+          {
+            "filenamePattern": "BUILD"
+          },
+          {
+            "filenamePattern": "BUILD.bazel"
+          },
+          {
+            "filenamePattern": "BUCK"
+          },
+          {
+            "filenamePattern": "BUCK.v2"
+          },
+          {
+            "filenamePattern": "WORKSPACE"
+          },
+          {
+            "filenamePattern": "WORKSPACE.bazel"
+          },
+          {
+            "filenamePattern": "MODULE.bazel"
+          },
+          {
+            "filenamePattern": ".bazelrc"
+          },
+          {
+            "filenamePattern": "*.bazelrc"
+          },
+          {
+            "filenamePattern": ".buckconfig"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoBazelview.openWith",
+        "title": "Open in Bazel & Buck2 Build Viewer",
+        "category": "Bazel & Buck2 Build Viewer",
+        "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "zovoBazelview.openSample",
+        "title": "Open the Sample BUILD.bazel",
+        "category": "Bazel & Buck2 Build Viewer"
+      },
+      {
+        "command": "zovoBazelview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Bazel & Buck2 Build Viewer"
+      },
+      {
+        "command": "zovoBazelview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Bazel & Buck2 Build Viewer"
+      },
+      {
+        "command": "zovoBazelview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Bazel & Buck2 Build Viewer"
+      },
+      {
+        "command": "zovoBazelview.auditBuildGraph",
+        "title": "Audit Bazel & Buck2 targets & flags (Pro, 1 free try)",
+        "category": "Bazel & Buck2 Build Viewer"
+      },
+      {
+        "command": "zovoBazelview.diffBuildConfig",
+        "title": "Compare two Bazel or Buck2 files (Pro, 1 free try)",
+        "category": "Bazel & Buck2 Build Viewer"
+      },
+      {
+        "command": "zovoBazelview.exportTargetGraph",
+        "title": "Export target graph & module inventory (Pro, 1 free try)",
+        "category": "Bazel & Buck2 Build Viewer"
+      },
+      {
+        "command": "zovoBazelview.zovoPro.auditBuildGraph",
+        "title": "Zovo Pro: Audit Bazel & Buck2 targets & flags"
+      },
+      {
+        "command": "zovoBazelview.zovoPro.diffBuildConfig",
+        "title": "Zovo Pro: Compare two Bazel or Buck2 files"
+      },
+      {
+        "command": "zovoBazelview.zovoPro.exportTargetGraph",
+        "title": "Zovo Pro: Export target graph & module inventory"
+      },
+      {
+        "command": "zovoBazelview.zovoTitle.auditBuildGraph",
+        "title": "Zovo Pro: Audit Bazel & Buck2 targets & flags"
+      },
+      {
+        "command": "zovoBazelview.zovoTitle.diffBuildConfig",
+        "title": "Zovo Pro: Compare two Bazel or Buck2 files"
+      },
+      {
+        "command": "zovoBazelview.zovoTitle.exportTargetGraph",
+        "title": "Zovo Pro: Export target graph & module inventory"
+      },
+      {
+        "command": "zovoBazelview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBazelview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBazelview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBazelview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBazelview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBazelview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBazelview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoBazelview.zovoTitle.auditBuildGraph",
+          "when": "activeCustomEditorId == 'zovo-bazelview.viewer' && config.zovoBazelview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoBazelview.zovoTitle.diffBuildConfig",
+          "when": "activeCustomEditorId == 'zovo-bazelview.viewer' && config.zovoBazelview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoBazelview.zovoTitle.exportTargetGraph",
+          "when": "activeCustomEditorId == 'zovo-bazelview.viewer' && config.zovoBazelview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoBazelview.openWith",
+          "when": "resourceFilename =~ /^(BUILD(\\.bazel)?|BUCK(\\.v2)?|WORKSPACE(\\.bazel)?|MODULE\\.bazel|(\\.|.+\\.)bazelrc|\\.buckconfig)$/ && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoBazelview.zovoPro.auditBuildGraph",
+          "when": "resourceFilename =~ /^(BUILD(\\.bazel)?|BUCK(\\.v2)?|WORKSPACE(\\.bazel)?|MODULE\\.bazel|(\\.|.+\\.)bazelrc|\\.buckconfig)$/ && !explorerResourceIsFolder && config.zovoBazelview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoBazelview.zovoPro.diffBuildConfig",
+          "when": "resourceFilename =~ /^(BUILD(\\.bazel)?|BUCK(\\.v2)?|WORKSPACE(\\.bazel)?|MODULE\\.bazel|(\\.|.+\\.)bazelrc|\\.buckconfig)$/ && !explorerResourceIsFolder && config.zovoBazelview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoBazelview.zovoPro.exportTargetGraph",
+          "when": "resourceFilename =~ /^(BUILD(\\.bazel)?|BUCK(\\.v2)?|WORKSPACE(\\.bazel)?|MODULE\\.bazel|(\\.|.+\\.)bazelrc|\\.buckconfig)$/ && !explorerResourceIsFolder && config.zovoBazelview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoBazelview.auditBuildGraph",
+          "when": "config.zovoBazelview.showProTools"
+        },
+        {
+          "command": "zovoBazelview.diffBuildConfig",
+          "when": "config.zovoBazelview.showProTools"
+        },
+        {
+          "command": "zovoBazelview.exportTargetGraph",
+          "when": "config.zovoBazelview.showProTools"
+        },
+        {
+          "command": "zovoBazelview.zovoPro.auditBuildGraph",
+          "when": "false"
+        },
+        {
+          "command": "zovoBazelview.zovoPro.diffBuildConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoBazelview.zovoPro.exportTargetGraph",
+          "when": "false"
+        },
+        {
+          "command": "zovoBazelview.zovoTitle.auditBuildGraph",
+          "when": "false"
+        },
+        {
+          "command": "zovoBazelview.zovoTitle.diffBuildConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoBazelview.zovoTitle.exportTargetGraph",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Bazel & Buck2 Build Viewer",
+      "properties": {
+        "zovoBazelview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Bazel and Buck2 files up to this size open in Bazel & Buck2 Build Viewer."
+        },
+        "zovoBazelview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed targets, dependencies, modules and flags shown on one page."
+        },
+        "zovoBazelview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (build graph audit, config diff and target inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoBazelview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Bazel or Buck2 files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoBazelview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.bazelview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoBazelview.start",
+        "title": "Get started with Bazel & Buck2 Build Viewer",
+        "description": "Inspect BUILD, BUILD.bazel, WORKSPACE, MODULE.bazel and .bazelrc files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Bazel or Buck2 build file",
+            "description": "Click any BUILD, BUILD.bazel, WORKSPACE, MODULE.bazel or .bazelrc file in the Explorer, or run Open in Bazel & Buck2 Build Viewer.\n[Open the sample BUILD.bazel](command:zovoBazelview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A BUILD.bazel open in the viewer showing target dependency graph edges, rule types, visibility scopes, external modules and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoBazelview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

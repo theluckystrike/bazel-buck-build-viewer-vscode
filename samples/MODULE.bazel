@@ -1,0 +1,19 @@
+module(
+    name = "ledger_monorepo",
+    version = "1.4.0",
+)
+
+bazel_dep(name = "rules_go", version = "0.50.1")
+bazel_dep(name = "gazelle", version = "0.39.1")
+bazel_dep(name = "protobuf", version = "27.3")
+
+http_archive(
+    name = "legacy_tools",
+    urls = ["http://downloads.example.internal/tools.tar.gz"],
+)
+
+git_repository(
+    name = "custom_rules",
+    remote = "https://github.com/example/custom-rules.git",
+    branch = "main",
+)

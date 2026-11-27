@@ -1,0 +1,6 @@
+common --enable_bzlmod
+build --incompatible_strict_action_env
+build:ci --spawn_strategy=local
+build:ci --nocheck_visibility
+test --test_output=errors
+try-import %workspace%/user.bazelrc
